@@ -1,60 +1,57 @@
-📚 PROGRAMACIÓN | UNTRM
+# WINDPERÚ – Explorador y simulador de energía eólica del Perú
 
-Repositorio académico de prácticas y aprendizaje
+Aplicación web académica desarrollada con **Python y Streamlit** para explorar valores regionales de potencial eólico y simular, de manera didáctica, la generación estimada de un parque eólico.
 
----
+## Funcionalidades
 
-📌 Descripción
+- Comparación gráfica del potencial eólico regional.
+- Selección de región y parámetros de un parque eólico.
+- Estimación de potencia y energía anual equivalente.
+- Curva de potencia genérica interactiva.
+- Descarga de la tabla regional en CSV.
+- Fuentes y limitaciones metodológicas documentadas.
 
-Este repositorio reúne las actividades, prácticas y conocimientos adquiridos durante el desarrollo del curso de Programación de la Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM).
+## Ejecutar localmente
 
-El proyecto tiene como finalidad documentar el aprendizaje y uso de herramientas tecnológicas relacionadas con la programación y la gestión de proyectos.
+Requiere Python 3.10 o superior.
 
-🎯 Objetivos
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
 
-- Desarrollar conocimientos básicos de programación.
-- Familiarizarse con el entorno Linux.
-- Aprender a utilizar Git y GitHub.
-- Gestionar archivos y repositorios digitales.
-- Fortalecer las habilidades tecnológicas.
+La aplicación se abrirá en `http://localhost:8501`.
 
-🛠️ Herramientas utilizadas
+## Publicar en Streamlit Community Cloud
 
-Linux (Ubuntu)| Entorno de trabajo para prácticas.
-Terminal| Interfaz para ejecutar comandos.
-Git| Sistema de control de versiones.
-GitHub| Plataforma de alojamiento de repositorios.
+1. Crea un repositorio público en GitHub.
+2. Sube `app.py`, `requirements.txt` y `README.md` a la raíz del repositorio.
+3. Entra a [Streamlit Community Cloud](https://share.streamlit.io/).
+4. Conecta GitHub y selecciona **Create app**.
+5. Selecciona el repositorio, la rama principal y `app.py` como archivo principal.
+6. Pulsa **Deploy**.
 
-📂 Contenido del repositorio
+## Datos y metodología
 
-El repositorio está destinado a organizar los siguientes contenidos:
+Los valores regionales de potencial aprovechable se atribuyen al **Atlas Eólico del Perú (MINEM, 2016)**. Se incluyen únicamente las regiones para las que se dispone de un valor explícito en la tabla utilizada; las regiones omitidas no deben interpretarse como potencial cero.
 
-- Prácticas de programación.
-- Introducción al entorno Linux.
-- Administración de archivos y directorios.
-- Manejo de Git y GitHub.
-- Documentación de actividades académicas.
+El simulador emplea una curva de potencia genérica simplificada. La energía anual equivalente se calcula usando la potencia estimada para la velocidad de viento seleccionada, 8 760 horas por año y la disponibilidad configurada. Es un escenario ilustrativo, no una predicción basada en mediciones meteorológicas horarias ni una garantía de producción.
 
-💻 Actividades desarrolladas
+Para una evaluación técnica se requieren series de viento validadas a la altura del buje, curva certificada del aerogenerador, pérdidas por estela, disponibilidad real, restricciones ambientales y condiciones de conexión a la red.
 
-- Creación de una cuenta en GitHub.
-- Creación y configuración de un repositorio.
-- Exploración del entorno de trabajo.
-- Prácticas de administración de archivos.
-- Elaboración de documentación mediante README.md.
+## Fuentes
 
-📖 Aprendizajes obtenidos
+- [Atlas Eólico del Perú – SINIA](https://sinia.minam.gob.pe/documentos/atlas-eolico-peru)
+- [Estudio del Atlas Eólico del Perú – PROSEMER](https://mef.gob.pe/prosemer/web/estudio/atlas-e%C3%B3lico-del-per%C3%BA/5)
+- [Global Wind Atlas – Perú](https://globalwindatlas.info/es/area/Peru/)
 
-El desarrollo de las prácticas permite comprender la importancia de las herramientas de programación, el manejo de entornos de trabajo y el control de versiones para organizar proyectos tecnológicos.
+## Estructura
 
-📝 Conclusiones
+```text
+WINDPERU/
+├── app.py
+├── requirements.txt
+└── README.md
+```
 
-El uso de Linux, Git y GitHub representa una base importante para el aprendizaje de programación. Estas herramientas facilitan la organización, documentación y gestión de proyectos académicos.
-
-👨‍💻 Autor
-
-Max Dett 
-
-Estudiante de Ingeniería de la Energía
-
-Universidad Nacional Toribio Rodríguez de Mendoza (UNTRM).
+Proyecto académico. Verifica las fuentes y los parámetros antes de utilizar resultados en un informe técnico.
